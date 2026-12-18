@@ -2,10 +2,11 @@ const b = Blather({ depth: 1 });
 
 function generateMarkov() {
     let total = 0;
+    let output = document.getElementById("output");
     while (total < 20) {
         s = b.generateFragment()
         if (s.length > 35 && s.length <= 60) {
-            document.body.appendChild(document.createElement("p")).innerText = s;
+            output.appendChild(document.createElement("p")).innerText = s;
             total += 1;
         }
     }
