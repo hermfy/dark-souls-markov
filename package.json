@@ -10,6 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "blather": "^2.0.0",
     "markov": "0.0.7"
   }
 }
