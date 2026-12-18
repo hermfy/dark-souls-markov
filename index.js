@@ -1,5 +1,3 @@
-const fs = require('fs');
-const Blather = require('blather');
 const b = Blather({ depth: 1 });
 
 function generateMarkov() {
@@ -7,7 +5,7 @@ function generateMarkov() {
     while (total < 20) {
         s = b.generateFragment()
         if (s.length > 35 && s.length <= 60) {
-            console.log(s)
+            document.body.appendChild(document.createElement("p")).innerText = s;
             total += 1;
         }
     }
@@ -22,11 +20,7 @@ function processText(text) {
     }
 }
 
-fs.readFile('items.txt', (error, data) => {
-    if (error) {
-        console.error(error);
-        return;
-    }
-    processText(data.toString());
+fetch('items.txt').then(response => response.text()).then(data => {
+    processText(data);
     generateMarkov();
-})
+});
