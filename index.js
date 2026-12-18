@@ -20,7 +20,11 @@ function processText(text) {
     }
 }
 
-fetch('items.txt').then(response => response.text()).then(data => {
-    processText(data);
+Promise.all([
+    fetch('items.txt').then(response => response.text()),
+    fetch('dialogue.txt').then(response => response.text()),
+]).then(([itemsData, dialogueData]) => {
+    processText(itemsData);
+    processText(dialogueData);
     generateMarkov();
 });

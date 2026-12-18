@@ -3,7 +3,8 @@
 Ideas and planned updates.
 
 ## Todo
-- [ ] Migrate to GitHub Pages
 
 ## Done
 - [X] Migrate off node to frontend only
+- [X] Migrate to GitHub Pages
+- [X] Include dialogue
